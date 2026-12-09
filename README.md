@@ -66,3 +66,8 @@ Browser checks covered 1920×992, 1440×900, 1280×720, 768×1024, 390×844 and 
 ### Simplified Ask page (2026-12-09)
 
 Removed the entire top scope strip, including "Published files tagged Internal" and the admin New chat button. Internal-file filtering is still enforced by the prototype logic. The chat layout now has three rows: history, composer and prototype footer. Availability remains the existing union in this prototype; its change to intersection is documented in the PRD only.
+
+### Per-answer Partner feedback (2026-12-09)
+Each completed Partner Smart help answer includes “Was this helpful?” with mutually exclusive Yes / No buttons below its references. Select the other option to change feedback, or click the selected option to cancel. Feedback updates only its answer and preserves the current question draft, focus and scroll position. No dialog or reason form is shown.
+
+Each answer links to its own question record; feedback and its timestamp are saved in the browser and shown in Admin → Question records and record details. Existing unrated external records display Not rated; internal records display — and Admin Ask a question has no feedback controls. This remains a client-side English prototype, with no production feedback API.
