@@ -8,7 +8,7 @@ Live demo: https://nickiisme.github.io/portal-knowledge-demo/
 
 - File scope is a multi-select field: Internal, External or both, with at least one selected. Uploads default to Internal and Unpublished. Admins can filter by multiple scopes (OR) and edit the labels. Adding External requires publication again; removing a label revokes the corresponding entry.
 - Partner view searches only published External files. Admin view → Ask a question searches published files tagged Internal. A dual-tagged file is available in both entries; External-only files are unavailable in Ask a question. Switching views clears the live conversation.
-- The independent Internal view and Test entry selector have been removed. Ask a question has a free-text composer, answers, references and a New chat control; it does not show suggested questions. Uploads stay under Knowledge base.
+- The independent Internal view and Test entry selector have been removed. Ask a question has a free-text composer, answers and references; it does not show suggested questions. Uploads stay under Knowledge base.
 - Batch upload supports PDF, JPG, JPEG, PNG, TXT, MD and DOCX, per-file names, required batch language and common file-scope selections. Original upload bytes remain in local IndexedDB.
 - Included fictional datasheet, chart and launch-checklist files demonstrate answers with units, conditions, file scope, version and page/image source. Their original PDF/PNG files can be previewed and downloaded.
 - Question records show and filter the originating entry. Ask a question is now a formal internal entry, so its questions are recorded as Internal assistant. This supersedes the v1.0 admin-test exclusion rule for this menu.
@@ -53,7 +53,7 @@ This repository contains the runnable static demo only. It excludes credentials,
 - Renamed Test a question to Ask a question throughout Admin view.
 - Removed all suggested-question cards and the test-entry selector from this page. The Partner Smart help suggestions remain unchanged.
 - Ask a question uses Internal-tagged published files and creates internal question records.
-- New chat clears the active conversation; file-scope selection, upload and management behavior is retained.
+- Partner Smart help retains its New chat control; file-scope selection, upload and management behavior is retained.
 
 Verified on 2026-12-09: JavaScript syntax, 12 entry/publication/record/isolation checks, browser empty-state without suggestions, internal answer with source, internal record creation, and unchanged Partner suggestions.
 
@@ -62,3 +62,7 @@ Verified on 2026-12-09: JavaScript syntax, 12 entry/publication/record/isolation
 The Ask page fills the admin workspace instead of inheriting the old 810px left-aligned dialog. Its header and composer stay visible; only the message history scrolls. The reading column and composer are centered with a maximum reading width, while the page background fills the available area. Below 900px the Knowledge center menu becomes a horizontally scrollable row, keeping the active item in view. All layout overrides are limited to the Ask page.
 
 Browser checks covered 1920×992, 1440×900, 1280×720, 768×1024, 390×844 and 844×390. At each size: no outer horizontal or vertical overflow, workspace filled, content centered, composer and Send visible. A three-answer history in the short landscape viewport scrolls inside the history area.
+
+### Simplified Ask page (2026-12-09)
+
+Removed the entire top scope strip, including "Published files tagged Internal" and the admin New chat button. Internal-file filtering is still enforced by the prototype logic. The chat layout now has three rows: history, composer and prototype footer. Availability remains the existing union in this prototype; its change to intersection is documented in the PRD only.
