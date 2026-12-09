@@ -56,3 +56,9 @@ This repository contains the runnable static demo only. It excludes credentials,
 - New chat clears the active conversation; file-scope selection, upload and management behavior is retained.
 
 Verified on 2026-12-09: JavaScript syntax, 12 entry/publication/record/isolation checks, browser empty-state without suggestions, internal answer with source, internal record creation, and unchanged Partner suggestions.
+
+### Responsive Ask a question layout (2026-12-09)
+
+The Ask page fills the admin workspace instead of inheriting the old 810px left-aligned dialog. Its header and composer stay visible; only the message history scrolls. The reading column and composer are centered with a maximum reading width, while the page background fills the available area. Below 900px the Knowledge center menu becomes a horizontally scrollable row, keeping the active item in view. All layout overrides are limited to the Ask page.
+
+Browser checks covered 1920×992, 1440×900, 1280×720, 768×1024, 390×844 and 844×390. At each size: no outer horizontal or vertical overflow, workspace filled, content centered, composer and Send visible. A three-answer history in the short landscape viewport scrolls inside the history area.

@@ -1,0 +1,175 @@
+/* Ask a question occupies the available workspace; only its history scrolls. */
+body.admin-mode.ask-mode #app {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.ask-mode #app > .demo-bar,
+.ask-mode #app > .sunpower-admin-header,
+.ask-mode .admin-tags,
+.ask-mode .admin-page-breadcrumb {
+  flex: 0 0 auto;
+}
+.ask-mode .sunpower-admin-shell {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.ask-mode .admin-content {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  align-items: stretch;
+}
+.ask-mode .admin-kb-nav {
+  min-height: 0;
+  overflow-y: auto;
+}
+.ask-mode .admin-kb-main.workspace {
+  display: flex;
+  flex: 1 1 0;
+  width: auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.ask-mode .admin-kb-main .new-dialog {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  flex: 1 1 0;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.ask-mode .new-dialog .dialog-scope {
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 0;
+  flex-wrap: nowrap;
+}
+.ask-mode .dialog-scope > svg { flex-shrink: 0; }
+.ask-mode .dialog-scope .btn { flex-shrink: 0; white-space: nowrap; }
+.ask-mode .new-dialog .dialog-messages {
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 16px clamp(16px, 3vw, 40px);
+}
+.ask-mode .dialog-thread {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  min-width: 0;
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+.ask-mode .new-dialog .dialog-welcome {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vh, 48px) 8px;
+}
+.ask-mode .dialog-welcome h1 { margin: 0 0 8px; }
+.ask-mode .dialog-welcome p { margin: 0; }
+.ask-mode .dialog-thread .msg {
+  flex-shrink: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ask-mode .source button { overflow-wrap: anywhere; }
+.ask-mode .source button svg { flex-shrink: 0; }
+.ask-mode .new-dialog .new-dialog-form {
+  width: calc(100% - 32px);
+  max-width: 1120px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 10px 14px;
+  border-color: #d5dae3;
+  box-shadow: none;
+}
+.ask-mode .new-dialog-form textarea {
+  display: block;
+  height: 64px;
+  min-height: 48px;
+  max-height: 96px;
+  padding: 6px 0;
+  resize: none;
+  overflow-y: auto;
+  border: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.ask-mode .new-dialog-form .row { gap: 12px; }
+.ask-mode .new-dialog-form .sub { display: flex; align-items: center; gap: 4px; }
+.ask-mode .new-dialog-form .send { width: 36px; height: 36px; flex-shrink: 0; }
+.ask-mode .new-dialog > .chat-foot {
+  margin: 6px 12px 10px;
+  font-size: 11px;
+  line-height: 16px;
+}
+@media (max-width: 900px) {
+  .ask-mode .admin-content { flex-direction: column; gap: 8px; margin: 0 12px 12px; }
+  .ask-mode .admin-kb-nav {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 4px;
+    width: 100%;
+    padding: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .ask-mode .admin-kb-nav h2,
+  .ask-mode .admin-kb-nav .admin-library-note { display: none; }
+  .ask-mode .admin-kb-nav button {
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0;
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+  .ask-mode .admin-tags { display: none; }
+  .ask-mode .admin-page-breadcrumb { padding: 8px 12px; gap: 6px; font-size: 11px; }
+}
+@media (max-width: 700px) {
+  .ask-mode .sunpower-admin-header nav { display: none; }
+  .ask-mode #app > .demo-bar { min-height: 40px; padding: 4px 12px; gap: 4px; }
+  .ask-mode .demo-bar > span { width: auto; max-width: 100%; }
+  .ask-mode .demo-bar > .row { width: auto; }
+  .ask-mode .new-dialog .dialog-scope { min-height: 44px; padding: 6px 12px; font-size: 10px; }
+  .ask-mode .new-dialog .dialog-messages { padding: 8px 12px; }
+  .ask-mode .new-dialog .new-dialog-form { width: calc(100% - 24px); padding: 8px 12px; }
+  .ask-mode .new-dialog-form textarea { height: 52px; font-size: 16px; line-height: 22px; }
+  .ask-mode .new-dialog-form .send { width: 40px; height: 40px; }
+  .ask-mode .new-dialog > .chat-foot { margin-bottom: 6px; font-size: 10px; }
+}
+@media (max-height: 600px) {
+  .ask-mode .admin-tags,
+  .ask-mode .admin-page-breadcrumb { display: none; }
+  .ask-mode .new-dialog .dialog-welcome { padding: 8px; }
+  .ask-mode .dialog-welcome .welcome-spark { display: none; }
+  .ask-mode .dialog-welcome h1 { font-size: 20px; }
+  .ask-mode .dialog-welcome p { font-size: 12px; }
+  .ask-mode .new-dialog-form textarea { height: 40px; min-height: 36px; }
+  .ask-mode .new-dialog-form .send { width: 32px; height: 32px; }
+  .ask-mode .new-dialog .new-dialog-form { padding: 6px 12px; }
+  .ask-mode .new-dialog > .chat-foot { display: none; }
+}
