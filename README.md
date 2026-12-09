@@ -26,7 +26,7 @@ Open http://127.0.0.1:4182/ from this folder. A web server is required; opening 
 ## Included flows
 
 - Document upload (multiple files), required language, language/status filters, processing, publication, version replacement and original-file download.
-- Assistant settings with account/country union availability and searchable multi-selects.
+- Smart help setting with account/country union availability and searchable multi-selects.
 - Admin internal questions and question records.
 - Draggable Smart help entry on the partner dashboard.
 - Relevant-file language priority: question language, Portal account language, then English.
